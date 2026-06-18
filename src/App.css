@@ -1,0 +1,435 @@
+.App {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Начален екран */
+.start-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.start-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 60px 80px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.start-title {
+  font-size: 4em;
+  margin: 0 0 30px 0;
+  color: #333;
+  text-shadow: 3px 3px 0 rgba(102, 126, 234, 0.3);
+}
+
+.start-form {
+  margin-top: 30px;
+}
+
+.start-form label {
+  display: block;
+  font-size: 1.3em;
+  color: #555;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.start-form input {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 1.2em;
+  border: 3px solid #667eea;
+  border-radius: 15px;
+  outline: none;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.start-form input:focus {
+  border-color: #764ba2;
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+  transform: scale(1.02);
+}
+
+.start-button {
+  margin-top: 20px;
+  padding: 15px 40px;
+  font-size: 1.3em;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(118, 75, 162, 0.5);
+}
+
+.start-button:active {
+  transform: translateY(0);
+}
+
+.high-score-display {
+  margin-top: 30px;
+  font-size: 1.4em;
+  color: #667eea;
+  font-weight: bold;
+  padding: 15px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 15px;
+}
+
+/* Игрален екран */
+.game-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Статистика панел */
+.stats-panel {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  min-width: 250px;
+  animation: slideInLeft 0.6s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.player-info {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid #667eea;
+}
+
+.player-info h3 {
+  margin: 0 0 10px 0;
+  color: #555;
+  font-size: 1.2em;
+}
+
+.player-name {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #667eea;
+  margin: 0;
+  word-break: break-word;
+}
+
+.stats-item {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 1.1em;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 2px 2px 0 rgba(102, 126, 234, 0.2);
+}
+
+.game-status {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+}
+
+.status-badge {
+  padding: 12px 20px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 1.1em;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.status-badge.paused {
+  background: #ff9800;
+  color: white;
+}
+
+.status-badge.game-over {
+  background: #f44336;
+  color: white;
+}
+
+/* Игрално поле */
+.game-container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: slideInRight 0.6s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.game-board {
+  position: relative;
+  margin: 20px auto;
+  background: #f0f0f0;
+  border: 3px solid #333;
+  border-radius: 10px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.snake-head {
+  position: absolute;
+  background: #4caf50;
+  border-radius: 4px;
+  border: 2px solid #2e7d32;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.snake-segment {
+  position: absolute;
+  background: #66bb6a;
+  border-radius: 3px;
+  border: 1px solid #4caf50;
+}
+
+.food {
+  position: absolute;
+  background: #ff5722;
+  border-radius: 50%;
+  border: 2px solid #d84315;
+  box-shadow: 0 0 10px rgba(255, 87, 34, 0.6);
+  animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.controls {
+  margin-top: 20px;
+  color: #555;
+}
+
+.controls p {
+  margin: 5px 0;
+  font-size: 1em;
+}
+
+.restart-button {
+  margin-top: 15px;
+  padding: 12px 30px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: white;
+  background: #667eea;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.restart-button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+}
+
+.restart-button:active {
+  transform: translateY(0);
+}
+
+/* Game Over overlay */
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gameOverFadeIn 0.4s ease-out;
+  pointer-events: none;
+}
+
+@keyframes gameOverFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.game-over-text {
+  font-size: 3em;
+  font-weight: 900;
+  color: #ff0000;
+  text-shadow: 
+    3px 3px 0 rgba(0, 0, 0, 0.3),
+    -1px -1px 0 rgba(255, 255, 255, 0.5);
+  letter-spacing: 5px;
+}
+
+/* Overlay за нов рекорд */
+.new-record-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.new-record-content {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  padding: 60px 80px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255, 215, 0, 0.5);
+  animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 5px solid #fff;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.trophy-icon {
+  font-size: 6em;
+  margin-bottom: 20px;
+  animation: rotateScale 2s ease-in-out infinite;
+}
+
+@keyframes rotateScale {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+.new-record-title {
+  font-size: 3.5em;
+  color: #c70039;
+  margin: 0 0 20px 0;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+  font-weight: 900;
+  letter-spacing: 3px;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.new-record-score {
+  font-size: 2em;
+  color: #333;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.confetti {
+  font-size: 2.5em;
+  margin-top: 20px;
+  animation: confettiDance 1s ease-in-out infinite;
+}
+
+@keyframes confettiDance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
